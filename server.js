@@ -10,6 +10,7 @@ import productRouter from './routes/productRoute.js';
 import cartRouter from './routes/cartRoute.js';
 import addressRouter from './routes/addressRoutes.js';
 import orderRouter from './routes/OrderRoutes.js';
+import { stripeWebHooks } from './controllers/orderController.js';
 
 
 
@@ -22,6 +23,7 @@ await connectCloudinary();
 //allow multiple origins
 const allowedOrigins = ['http://localhost:5173']
 
+app.post('/stripe', express.raw({type: 'application/json'}),stripeWebHooks)
 //Middleware configuration
 app.use(express.json())
 app.use(cookieParser())
